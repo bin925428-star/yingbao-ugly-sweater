@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🎄 Ugliest Sweater Elf Agent 🎄</title>
+<style>body{font-family:Comic Sans MS,cursive;background:repeating-linear-gradient(45deg,#0a0 0 40px,#c00 40px 80px,#ff0 80px 120px);color:#300;text-align:center;padding:20px}
+.card{background:#fff8dc;border:8px dashed magenta;padding:20px;max-width:640px;margin:auto;animation:blink 1s infinite alternate}
+@keyframes blink{from{border-color:magenta}to{border-color:lime}}
+input,select,button{font-size:18px;padding:8px;margin:6px}button{background:lime;border:4px ridge red;cursor:pointer}
+#sweater{font-size:64px;line-height:1.1;white-space:pre-wrap;word-break:break-all}</style></head>
+<body><div class="card"><h1>🦌 UGLIEST SWEATER ELF 🎅</h1>
+<p>Your gloriously tacky personal agent, built during Fly.io Hack-mas. Runs on Fly.io.</p>
+<input id="name" placeholder="Your name"><select id="mood"><option>jolly</option><option>grumpy</option><option>sleepy</option><option>chaotic</option></select>
+<input id="todo" placeholder="One todo"><button onclick="gen()">KNIT IT! 🧶</button>
+<div id="sweater">🧶🦌🎄⭐</div><p id="out"></p><p id="wx"></p>
+<button onclick="navigator.clipboard.writeText(document.getElementById('out').innerText)">Copy blessing</button>
+<footer>Built during Hack-mas · @flydotio</footer></div>
+<script>
+function hash(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h}
+async function gen(){const n=name.value||'friend',m=mood.value,t=todo.value||'nap';const h=hash(n+m+t);
+const icons=['🦌','🎄','⭐','🎅','🔔','🍬','⛄','🧦'];let pat='';for(let i=0;i<24;i++)pat+=icons[(h>>i)%icons.length];
+sweater.innerText=pat;
+out.innerText=`🎄 ${n}, your ${m} sweater is ready! Blessing: may your cocoa be warm and your Wi-Fi strong. Santa-task: ${t} — but make it festive!`;
+try{const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.41&current=temperature_2m');const d=await r.json();
+wx.innerText=`Connector data (Open-Meteo weather API): Berlin ${d.current.temperature_2m}°C — sweater weather confirmed!`;}
+catch(e){wx.innerText='Connector data unavailable right now (honest error, no fake data).'}}
+</script></body></html>
